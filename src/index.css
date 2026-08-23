@@ -157,11 +157,29 @@ body::after {
   .led-on { background: var(--color-mint); color: var(--color-mint); animation: ledPulse 2.2s ease-in-out infinite; }
   .led-err { background: var(--color-rose); color: var(--color-rose); }
 
-  details.faq summary { cursor: pointer; list-style: none; }
-  details.faq summary::-webkit-details-marker { display: none; }
-  details.faq[open] .faq-x { transform: rotate(45deg); }
-  .faq-x { transition: transform 0.2s ease; }
-}
+details.faq summary { cursor: pointer; list-style: none; }
+details.faq summary::-webkit-details-marker { display: none; }
+details.faq[open] .faq-x { transform: rotate(45deg); }
+.faq-x { transition: transform 0.2s ease; }
+
+/* ── печать руководства в PDF ────────────────────────────────── */
+@media print {
+  :root {
+    --color-bg: #ffffff; --color-bg2: #ffffff; --color-panel: #ffffff; --color-panel2: #ffffff;
+    --color-line: #ccd4ce; --color-line2: #a8b4ac;
+    --color-ink: #101a15; --color-ink2: #33423a; --color-ink3: #67766d;
+    --color-mint: #0b7a4c; --color-mint-dim: #0b7a4c;
+    --color-amber: #8f5e06; --color-amber-dim: #8f5e06;
+    --color-rose: #b3271e; --color-sky: #0e7490;
+  }
+  body { background: #fff; }
+  body::before, body::after, .noise, header, footer, aside,
+  .print-hidden, .toast { display: none !important; }
+  main { max-width: none; padding: 0; }
+  .panel, .panel-flat { clip-path: none; break-inside: avoid-page; box-shadow: none; }
+  section.panel { break-inside: auto; }
+  a { color: inherit; }
+}}
 
 /* ── анимации ────────────────────────────────────────────────── */
 @keyframes ledPulse { 0%, 100% { box-shadow: 0 0 0 0 currentColor; opacity: 1; } 50% { box-shadow: 0 0 10px 1px currentColor; opacity: 0.72; } }

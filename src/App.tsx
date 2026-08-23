@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import BrowserPanel from "./components/BrowserPanel";
 import BridgePanel from "./components/BridgePanel";
 import ClientPanel from "./components/ClientPanel";
-import HelpPanel from "./components/HelpPanel";
+import ManualPanel from "./components/ManualPanel";
 import PresetsPanel from "./components/PresetsPanel";
 import { LogFeed, Sparkline, StatsRow, type LogEntry } from "./components/StatsLog";
 import TunnelViz from "./components/TunnelViz";
@@ -24,7 +24,7 @@ const fragment = (() => {
   } catch { return { s: null as string | null, as: null as string | null }; }
 })();
 
-type Tab = "tunnel" | "bridge" | "presets" | "help";
+type Tab = "tunnel" | "bridge" | "presets" | "manual";
 
 const STATUS_TEXT: Record<LinkState, string> = {
   idle: "ОФЛАЙН", connecting: "СБОРКА КАНАЛА", online: "В ЭФИРЕ", closed: "ОБРЫВ",
@@ -202,7 +202,7 @@ export default function App() {
     { id: "tunnel", name: "Туннель", icon: I.tunnel },
     { id: "bridge", name: "Мост", icon: I.bridge },
     { id: "presets", name: "Пресеты", icon: I.layers },
-    { id: "help", name: "Справка", icon: I.book },
+    { id: "manual", name: "Руководство", icon: I.doc },
   ];
 
   return (
@@ -267,10 +267,10 @@ export default function App() {
               />
             </div>
             <div className={tab === "presets" ? "" : "hidden"}><PresetsPanel toast={toast} /></div>
-            <div className={tab === "help" ? "" : "hidden"}><HelpPanel /></div>
+            <div className={tab === "manual" ? "" : "hidden"}><ManualPanel /></div>
           </section>
 
-          <aside className="flex flex-col gap-4 lg:sticky lg:top-[74px]">
+          <aside className="flex flex-col gap-4 lg:sticky lg:top-[74px] print-hidden">
             <div className="panel p-4">
               <TunnelViz state={state} lastMs={stats.lastMs} />
               <div className="mt-2"><StatsRow stats={stats} role={role} tick={tick} /></div>
@@ -283,7 +283,7 @@ export default function App() {
           </aside>
         </div>
 
-        <div className="mt-4">
+        <div className="mt-4 print-hidden">
           <BrowserPanel online={online && role === "client"} request={(m, u) => linkRef.current!.request(m, u)} />
         </div>
       </main>
