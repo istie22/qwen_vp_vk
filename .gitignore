@@ -1,0 +1,23 @@
+# зависимости и сборка
+node_modules/
+dist/
+build/
+
+# секреты и окружения
+.env
+.env.*
+*.pem
+*.key
+*.crt
+
+# журналы и ОС
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# редакторы
+.idea/
+.vscode/
+*.swp
+.next/

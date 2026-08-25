@@ -1,0 +1,27 @@
+# /etc/systemd/system/krot-relay.service
+# sudo systemctl daemon-reload && sudo systemctl enable --now krot-relay
+
+[Unit]
+Description=KROT WS relay (туннель через транспорты белого списка)
+Documentation=https://github.com/istie22/qwen_vp_vk
+After=network.target
+
+[Service]
+Type=simple
+User=krot
+WorkingDirectory=/opt/krot/relay
+ExecStart=/usr/bin/node /opt/krot/relay/server.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+Environment=PORT=8787
+Environment=MAX_ROOMS=256
+
+# минимальная изоляция
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

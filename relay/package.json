@@ -1,0 +1,17 @@
+{
+  "name": "krot-relay",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "description": "Транзитное WS-реле протокола КРОТ (JSON over WebSocket, без состояния)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
